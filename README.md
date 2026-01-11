@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🏦 YieldVault (DeFi Staking Protocol)
 
-## Getting Started
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Tech: Foundry](https://img.shields.io/badge/Tech-Foundry_Solidity-black)
+![Frontend: RainbowKit](https://img.shields.io/badge/Frontend-RainbowKit_Wagmi-blue)
+![Network: Sepolia](https://img.shields.io/badge/Network-Sepolia_Testnet-purple)
 
-First, run the development server:
+A full-stack DeFi Protocol allowing users to stake ETH into a secure Smart Contract Vault.
+It demonstrates the complete dApp architecture: **Solidity Backend** (Foundry) + **Reactive Frontend** (Next.js/Wagmi).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## ⚡ The Problem
+Many DeFi tutorials focus only on the frontend (using existing contracts) or only on the backend (CLI).
+To build a real product, an engineer must bridge the gap: writing the contract, deploying it, and building the UI that interacts with it securely.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 💡 The Solution
+**YieldVault** is an end-to-end dApp that:
+1.  **Secures Assets:** Uses a Solidity Smart Contract with `ReentrancyGuard` and Checks-Effects-Interactions pattern.
+2.  **Manages State:** Tracks user deposits and total liquidity on-chain.
+3.  **Seamless UX:** Provides a one-click Deposit/Withdraw interface via RainbowKit.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Architecture Stack
+- **Frontend:** Next.js 15 (App Router), TailwindCSS, Lucide React
+- **Identity & State:** RainbowKit, Wagmi v2, TanStack Query
+- **Smart Contract:** Solidity 0.8.26, Foundry (Anvil/Cast), OpenZeppelin
+- **Infrastructure:** Alchemy RPC (Sepolia)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📦 Installation
 
-## Learn More
+1.  **Clone the Repository**
+    ```bash
+    git clone https://github.com/brainwash2/alchemy-yield-aggregator.git
+    cd alchemy-yield-aggregator
+    ```
 
-To learn more about Next.js, take a look at the following resources:
+2.  **Install Dependencies**
+    *Note: Using legacy-peer-deps to resolve React 19 & Wagmi dependencies.*
+    ```bash
+    npm install --legacy-peer-deps
+    ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3.  **Environment Setup**
+    Create `.env.local`:
+    ```bash
+    # Alchemy API Key (Required for WalletConnect/RainbowKit providers)
+    NEXT_PUBLIC_ALCHEMY_API_KEY=your_api_key_here
+    ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4.  **Run Locally**
+    ```bash
+    npm run dev
+    ```
 
-## Deploy on Vercel
+## 🧪 Usage Guide
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+*   **Connect Wallet:** Click the top-right button to connect via MetaMask (RainbowKit).
+*   **Deposit ETH:** Switch network to **Sepolia Testnet**. Enter an amount (e.g., 0.01 ETH) and click "Deposit".
+*   **Withdraw:** Click "Withdraw" to retrieve your funds from the Vault contract.
+*   **Verification:** Watch your "Staked Balance" update automatically after the transaction confirms on-chain.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+*Built as Project #6 of the Web3 Architecture Series.*
