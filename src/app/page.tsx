@@ -6,7 +6,7 @@ import { useState } from "react";
 import { ArrowUpCircle, ArrowDownCircle, Loader2, Wallet } from "lucide-react";
 
 // --- CONFIGURATION ---
-const CONTRACT_ADDRESS = "0x981228061F4C972466b6D5EBe5fCfC484f57bB68"; // Local Anvil Address
+const CONTRACT_ADDRESS = "0x981228061F4C972466b6D5EBe5fCfC484f57bB68";  
 
 // Simple ABI (Interface) for our Contract
 const ABI = [

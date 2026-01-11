@@ -3,16 +3,21 @@
 import React from 'react';
 import '@rainbow-me/rainbowkit/styles.css';
 import { getDefaultConfig, RainbowKitProvider, darkTheme } from '@rainbow-me/rainbowkit';
-import { WagmiProvider } from 'wagmi';
-// CHANGE 1: Import sepolia instead of foundry
-import { sepolia } from 'wagmi/chains'; 
+import { WagmiProvider, http } from 'wagmi';
+import { sepolia } from 'wagmi/chains';
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
+
+const ALCHEMY_KEY = process.env.NEXT_PUBLIC_ALCHEMY_API_KEY || "";
+const WC_ID = process.env.NEXT_PUBLIC_WC_PROJECT_ID || "public";
 
 const config = getDefaultConfig({
   appName: 'Yield Aggregator',
-  projectId: 'YOUR_PROJECT_ID',
-  // CHANGE 2: Use sepolia here
-  chains: [sepolia], 
+  projectId: WC_ID,
+  chains: [sepolia],
+  // ⚡ OPTIMIZATION: Use Alchemy RPC instead of public nodes
+  transports: {
+    [sepolia.id]: http(`https://eth-sepolia.g.alchemy.com/v2/${ALCHEMY_KEY}`),
+  },
   ssr: true,
 });
 
